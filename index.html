@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hogwarts Archives</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #17291f;
+  --dark: #101a14;
+  --gold: #c5a66a;
+  --cream: #eee5d1;
+  --muted: #b8b09c;
+}
+
+{
+
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--dark);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #101a14ee;
+  border-bottom: 1px solid #9d8651;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-family: Cinzel;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+nav a:hover { color: var(--gold); }
+
+section {
+  padding: 75px 9%;
+  scroll-margin-top: 65px;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(#101a14aa,#101a14ee),
+    url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80')
+    center/cover;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-family: Cinzel;
+  font-size: 11px;
+}
+
+h1, h2, h3 {
+  font-family: Cinzel, serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(35px, 7vw, 75px);
+  margin: 18px 0;
+}
+
+h2 {
+  color: var(--gold);
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 35px;
+}
+
+.subtitle {
+  font-size: 21px;
+  color: var(--muted);
+}
+
+.letter {
+  max-width: 650px;
+  margin: 35px auto 0;
+  padding: 35px;
+  background: #e9dfc8;
+  color: #302a20;
+  box-shadow: 0 10px 35px #0008;
+  transform: rotate(-1deg);
+}
+
+.letter h3 {
+  text-align: center;
+  font-size: 22px;
+}
+
+.letter p {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.section-intro {
+  text-align: center;
+  font-size: 20px;
+  color: var(--muted);
+  margin-top: -20px;
+  margin-bottom: 35px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #1b2a20;
+  border: 1px solid #76633e;
+  padding: 25px;
+  text-align: center;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.card h3 { color: var(--gold); }
+.card p { font-size: 18px; line-height: 1.4; }
+
+.house {
+  background: #19271e;
+  border: 1px solid var(--gold);
+  padding: 35px;
+  text-align: center;
+  max-width: 600px;
+  margin: auto;
+}
+
+.house-symbol { font-size: 55px; }
+
+.rooms button, .action {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--cream);
+  padding: 13px 20px;
+  font-family: Cinzel;
+  cursor: pointer;
+  margin: 6px;
+}
+
+.rooms button:hover, .action:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+#roomInfo {
+  display: none;
+  background: #eee5d1;
+  color: #25251e;
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 25px;
+  text-align: center;
+}
+
+.spell {
+  text-align: left;
+}
+
+.spell h3 { margin-bottom: 5px; }
+
+.train {
+  text-align: center;
+  background: linear-gradient(#17291f,#101a14);
+}
+
+.stickers {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.sticker {
+  font-size: 35px;
+  background: #24372a;
+  border: 1px dashed var(--gold);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+  border-top: 1px solid #76633e;
+}
+
+@media(max-width:600px) {
+  nav { gap: 12px; }
+  nav a { font-size: 9px; }
+  section { padding: 55px 6%; }
+  .letter { padding: 22px; }
+}
+
+.card {
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 130px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.magical-memories {
+    padding: 80px 20px;
+    text-align: center;
+    background: #101d30;
+    color: #f5eddf;
+}
+
+.memories-content {
+    max-width: 650px;
+    margin: auto;
+}
+
+.memories-subtitle {
+    color: #b99a61;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.memories-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #e8d6ad;
+    margin-bottom: 18px;
+}
+
+.memories-content p {
+    line-height: 1.8;
+    color: #c7c0b3;
+}
+
+.memories-button {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 15px 28px;
+    border: 1px solid #b99a61;
+    color: #e8d6ad;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s ease;
+}
+
+.memories-button:hover {
+    background: #b99a61;
+    color: #101d30;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#train">EXPRESS</a>
+   <a href="#castle">HOGWARTS</a>
+  <a href="#house">MY HOUSE</a>
+  <a href="#characters">CHARACTERS</a>
+  <a href="#spells">SPELLS</a>
+  <a href="#collection">COLLECTION</a>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <p class="eyebrow">PERSONAL WIZARDING ARCHIVES</p>
+  <h1>Welcome to Hogwarts</h1>
+  <p class="subtitle">A corner of the wizarding world.</p>
+
+  <div class="letter">
+    <h3>HOGWARTS SCHOOL OF WITCHCRAFT AND WIZARDRY</h3>
+    <p>Dear Nicole,</p>
+    <p>We are pleased to inform you that you have been accepted into Hogwarts School of Witchcraft and Wizardry.</p>
+    <p>Your journey begins here. May your years at Hogwarts be filled with unforgettable memories, unexpected adventures, and a little bit of magic.</p>
+    <p>Yours sincerely,<br>Deputy Headmistress</p>
+    <h3>✦ HOGWARTS ✦</h3>
+  </div>
+</section>
+
+
+
+<!-- EXPRESS -->
+<section class="train" id="train">
+  <p class="eyebrow">PLATFORM NINE AND THREE-QUARTERS</p>
+  <h2>The Hogwarts Express</h2>
+  <p class="section-intro">
+    All aboard! Your journey to Hogwarts begins here.
+  </p>
+  <div style="font-size:75px">🚂</div>
+  <p style="font-size:20px">
+    London King's Cross → Hogwarts
+  </p>
+  <p>Next stop: A world full of magic.</p>
+</section>
+
+<!-- HOGWARTS -->
+<section id="castle">
+  <h2>Explore Hogwarts</h2>
+  <p class="section-intro">Choose a place inside the castle.</p>
+
+  <div class="rooms" style="text-align:center">
+    <button onclick="showRoom('Great Hall')">Great Hall</button>
+    <button onclick="showRoom('Library')">Library</button>
+    <button onclick="showRoom('Astronomy Tower')">Astronomy Tower</button>
+    <button onclick="showRoom('Slytherin Common Room')">Slytherin</button>
+    <button onclick="showRoom('Gryffindor Common Room')">Gryffindor</button>
+    <button onclick="showRoom('Ravenclaw Common Room')">Ravenclaw</button>
+    <button onclick="showRoom('Hufflepuff Common Room')">Hufflepuff</button>
+    <button onclick="showRoom('Room of Requirement')">Room of Requirement</button>
+  </div>
+
+  <div id="roomInfo">
+    <h3 id="roomTitle"></h3>
+    <p id="roomDescription"></p>
+    <button class="action" onclick="closeRoom()">Close</button>
+  </div>
+</section>
+
+
+<!-- HOUSE -->
+<section id="house">
+  <h2>My Hogwarts House</h2>
+  <p class="section-intro">Where do you truly belong?</p>
+
+  <div class="house">
+    <div class="house-symbol">🦁</div>
+    <h3>GRYFFINDOR</h3>
+    <p> Courage, bravery, daring, nerve, chivalry, loyalty, and determination. Their weaknesses can include impulsiveness, recklessness, pride, and stubbornness.</p>
+    <p><b>House colours:</b> Scarlet (Red) & Gold</p>
+    <p><b>House element:</b> Fire</p>
+    <p><b>House animal:</b> Lion</p>
+	<p><b>Founder:</b> Godric Gryffindor</p>
+	<p><b>Ghost:</b> Nearly Headless Nick</p>
+	<p><b>Common Room:</b> Gryffindor Tower</p>
+	<p><b>Head of House:</b> Minerva McGonagall</p>
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+<div class="grid">
+
+    <div class="card">
+        <img src="photo1.jpg" alt="Harry Potter">
+        <h3>Harry Potter</h3>
+        <p>The Boy Who Lived. Brave, loyal, and determined.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo2.jpg" alt="Hermione Granger">
+        <h3>Hermione Granger</h3>
+        <p>Brilliant, hardworking, and fiercely loyal.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo3.jpg" alt="Ron Weasley">
+        <h3>Ron Weasley</h3>
+        <p>Funny, loyal, and always there for his friends.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo4.jpg" alt="Draco Malfoy">
+        <h3>Draco Malfoy</h3>
+        <p>A complicated Slytherin with a complicated story.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo5.jpg" alt="Luna Lovegood">
+        <h3>Luna Lovegood</h3>
+        <p>Unique, dreamy, and unapologetically herself.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo6.jpg" alt="Neville Longbottom">
+        <h3>Neville Longbottom</h3>
+        <p>A brave Gryffindor who finds his courage.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo7.jpg" alt="Dobby">
+        <h3>Dobby</h3>
+        <p>A free elf with a heart full of courage.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo8.jpg" alt="Sirius Black">
+        <h3>Sirius Black</h3>
+        <p>Rebellious, brave, and fiercely loyal.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo9.jpg" alt="Remus Lupin">
+        <h3>Remus Lupin</h3>
+        <p>Gentle, intelligent, and one of the Marauders.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo10.jpg" alt="Peter Pettigrew">
+        <h3>Peter Pettigrew</h3>
+        <p>A former member of the Marauders.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo11.jpg" alt="James Potter">
+        <h3>James Potter</h3>
+        <p>Harry's father and one of the original Marauders.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo12.jpg" alt="Albus Dumbledore">
+        <h3>Albus Dumbledore</h3>
+        <p>Wise, powerful, and the headmaster of Hogwarts.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo13.jpg" alt="Lord Voldemort">
+        <h3>Lord Voldemort</h3>
+        <p>The Dark Lord obsessed with power and immortality.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo14.jpg" alt="Severus Snape">
+        <h3>Severus Snape</h3>
+        <p>A mysterious professor with a complicated past.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo15.jpg" alt="Lucius Malfoy">
+        <h3>Lucius Malfoy</h3>
+        <p>A wealthy and influential pure-blood wizard.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo17.jpg" alt="Narcissa Malfoy">
+        <h3>Narcissa Malfoy</h3>
+        <p>A devoted mother whose family comes first.</p>
+    </div>
+
+    <div class="card">
+        <img src="photo18.jpg" alt="Minerva McGonagall">
+        <h3>Minerva McGonagall</h3>
+        <p>Strict, intelligent, and fiercely protective.</p>
+    </div>
+
+</div>
+
+<!-- SPELLS -->
+<section id="spells">
+  <h2>The Spellbook</h2>
+  <p class="section-intro">A little collection of magical words.</p>
+
+  <div class="grid">
+    <div class="card spell">
+      <h3>Lumos</h3>
+      <p>Creates light at the tip of a wand.</p>
+    </div>
+    <div class="card spell">
+      <h3>Nox</h3>
+      <p>Extinguishes the light from a wand.</p>
+    </div>
+    <div class="card spell">
+      <h3>Accio</h3>
+      <p>Summons an object towards the caster.</p>
+    </div>
+    <div class="card spell">
+      <h3>Alohomora</h3>
+      <p>Unlocks doors and other locked objects.</p>
+    </div>
+    <div class="card spell">
+      <h3>Expelliarmus</h3>
+      <p>Disarms an opponent.</p>
+    </div>
+    <div class="card spell">
+      <h3>Expecto Patronum</h3>
+      <p>Conjures a protective Patronus.</p>
+    </div>
+    <div class="card spell">
+      <h3>Wingardium Leviosa</h3>
+      <p>Makes objects levitate.</p>
+    </div>
+    <div class="card spell">
+      <h3>Reparo</h3>
+      <p>Repairs broken objects.</p>
+    </div>
+	<div class="card spell">
+      <h3>Aguamenti</h3>
+      <p>Produces water.</p>
+	</div>
+	  <div class="card spell">
+      <h3>Incendio</h3>
+      <p>Creates fire.</p>
+    </div>
+	<div class="card spell">
+      <h3>Expelliarmus</h3>
+      <p>Disarms an opponent.</p>
+    </div>
+	<div class="card spell">
+      <h3>Protego</h3>
+      <p>Creates a protective shield.</p>
+    </div>
+	<div class="card spell">
+      <h3>Expecto Patronum</h3>
+      <p>Summons a Patronus.</p>
+    </div>
+	<div class="card spell">
+      <h3>Riddikulus</h3>
+      <p>Makes a Boggart funny.</p>
+    </div>
+	<div class="card spell">
+      <h3>Obliviate</h3>
+      <p>Erases or modifies a person's memories.</p>
+    </div>
+	<div class="card spell">
+      <h3>Finite Incantatem</h3>
+      <p>Ends or cancels ongoing magical effects.</p>
+    </div>
+	<div class="card spell">
+      <h3>Silencio</h3>
+      <p>Silences a person or creature.</p>
+    </div>
+	<div class="card spell">
+      <h3>Sonorus</h3>
+      <p>Amplifies the caster's voice.</p>
+    </div>
+	<div class="card spell">
+      <h3>Quietus</h3>
+      <p>Returns an amplified voice to its normal volume.</p>
+    </div>
+	<div class="card spell">
+      <h3>Muffliato</h3>
+      <p>Fills the ears of nearby people with buzzing sounds.</p>
+    </div>
+	<div class="card spell">
+      <h3>Colloportus</h3>
+      <p>Magically locks or seals a door.</p>
+    </div>
+	<div class="card spell">
+      <h3>Dissendium</h3>
+      <p>Opens a secret passage at Hogwarts.</p>
+    </div>
+	<div class="card spell">
+      <h3>Tarantallegra</h3>
+      <p>Forces someone's legs to dance uncontrollably.</p>
+    </div>
+	<div class="card spell">
+      <h3>Locomotor</h3>
+      <p>Moves an object through the air.</p>
+    </div>
+	<div class="card spell">
+      <h3>Engorgio</h3>
+      <p>Enlarges the target object.</p>
+    </div>
+	<div class="card spell">
+        <h3>Reducio</h3>
+        <p>Shrinks an enlarged object.</p>
+        <span>Reducing Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Episkey</h3>
+        <p>Heals minor injuries.</p>
+        <span>Healing Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Point Me</h3>
+        <p>Makes the wand point north like a compass.</p>
+        <span>Four-Point Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Orchideous</h3>
+        <p>Produces a bouquet of flowers from the wand.</p>
+        <span>Charm</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Serpensortia</h3>
+        <p>Conjures a snake.</p>
+        <span>Conjuring Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Arresto Momentum</h3>
+        <p>Slows down or stops a moving object or person.</p>
+        <span>Slowing Charm</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Immobulus</h3>
+        <p>Immobilizes the target.</p>
+        <span>Freezing Charm</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Glisseo</h3>
+        <p>Turns stairs into a smooth slide.</p>
+        <span>Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Homenum Revelio</h3>
+        <p>Reveals the presence of nearby humans.</p>
+        <span>Revealing Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Specialis Revelio</h3>
+        <p>Reveals magical properties or enchantments.</p>
+        <span>Revealing Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Deletrius</h3>
+        <p>Erases the image produced by the Prior Incantato spell.</p>
+        <span>Counter-Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Prior Incantato</h3>
+        <p>Reveals the last spell cast by a wand.</p>
+        <span>Revealing Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Legilimens</h3>
+        <p>Allows the caster to access another person's thoughts and memories.</p>
+        <span>Mind Magic</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Protego Totalum</h3>
+        <p>Creates a protective enchantment around an area.</p>
+        <span>Protective Charm</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Repello Muggletum</h3>
+        <p>Keeps Muggles away from a protected place.</p>
+        <span>Repelling Charm</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Obscuro</h3>
+        <p>Conjures a blindfold over the target's eyes.</p>
+        <span>Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Flagrate</h3>
+        <p>Creates fiery marks or symbols.</p>
+        <span>Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Incarcerous</h3>
+        <p>Conjures ropes to bind the target.</p>
+        <span>Binding Spell</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Confringo</h3>
+        <p>Causes the target to explode.</p>
+        <span>Blasting Curse</span>
+    </div>
+
+    <div class="card spell">
+        <h3>Reducto</h3>
+        <p>Breaks or blasts solid objects.</p>
+        <span>Reductor Curse</span>
+    </div>
+
+</div>
+  </div>
+</section>
+
+
+<!-- COLLECTION -->
+<section id="collection">
+  <h2>Magical Collection</h2>
+  <p class="section-intro">Little things from the wizarding world.</p>
+
+  <div class="grid">
+    <div class="card">
+	  <h1>Wand</h1>
+	  <p>"The Wand Chooses the Wizard, Remember."</p>
+      <h3>My Wand</h3>
+      <p>Wood: Beech Wood</p>
+      <p>Core: Unicorn Core</p>
+      <p>Length: 11/½ Length</p>
+    </div>
+    <div class="card">
+	<h1>Patronus</h1>
+	<p>“The Patronus is a kind of positive force, a projection of the very things that the Dementor feeds upon - hope, happiness, the desire to survive – but it cannot feel despair, as real humans can, so the Dementors can’t hurt it.”</p>
+      <h3>My Patronus</h3>
+      <p>Brown Hare</p>
+    </div>
+  </div>
+
+<!-- MAGICAL MEMORIES -->
+<section class="magical-memories">
+    <div class="memories-content">
+        <p class="memories-subtitle">A COLLECTION OF WIZARDING MEMORIES</p>
+
+        <h2>Somewhere in Hogwarts</h2>
+
+        <p>
+            A little collection of moments, faces,
+            and memories from the wizarding world.
+        </p>
+
+        <a href="memories.html" class="memories-button">
+            ✦ Explore the Gallery ✦
+        </a>
+    </div>
+</section>
+</section>
+
+<footer>
+  <p>THE HOGWARTS PERSONAL ARCHIVES</p>
+  <p>Draco dormiens nunquam titillandus ✦</p>
+  <p>Made with a little bit of magic.</p>
+</footer>
+
+<script>
+const rooms = {
+  "Great Hall": "The heart of Hogwarts. Students gather here for meals, celebrations, and important announcements.",
+  "Library": "A quiet place filled with books, ancient knowledge, and endless things to discover.",
+  "Astronomy Tower": "A beautiful place to study the stars and look over the Hogwarts grounds.",
+  "Slytherin Common Room": "Located beneath the lake, with green details, stone walls, and an atmospheric view of the water.",
+  "Gryffindor Common Room": "A warm and welcoming space filled with red and gold details.",
+  "Ravenclaw Common Room": "A thoughtful and peaceful space associated with wisdom and learning.",
+  "Hufflepuff Common Room": "A cosy and welcoming common room with warm, earthy details.",
+  "Room of Requirement": "A mysterious room that appears when someone is truly in need of it."
+};
+
+function showRoom(name) {
+  document.getElementById("roomTitle").textContent = name;
+  document.getElementById("roomDescription").textContent = rooms[name];
+  document.getElementById("roomInfo").style.display = "block";
+  document.getElementById("roomInfo").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function closeRoom() {
+  document.getElementById("roomInfo").style.display = "none";
+}
+</script>
+<audio id="bgMusic" autoplay loop>
+    <source src="music1.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
